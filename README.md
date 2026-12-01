@@ -104,7 +104,7 @@ foco_atual:
 ### Linguagens mais utilizadas
 
 <p align="center">
-  <img src="assets/stats-card.svg?v=3975d003" alt="GitHub Stats" width="95%" />
+  <img src="assets/stats-card.svg?v=49227f72" alt="GitHub Stats" width="95%" />
 </p>
 
 
