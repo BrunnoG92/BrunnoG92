@@ -15,6 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.GIT_STATICS }}
+      # Identidade usada para atribuir commits ao dono do perfil. A fonte
+      # preferida é GET /user/emails (exige escopo user:email); este segredo é
+      # a reserva para token sem esse escopo. Sem nenhum dos dois a coleta
+      # falha: contar tudo encheria o gráfico com commits de bot e de terceiros.
+      AUTHOR_EMAILS: ${{ secrets.AUTHOR_EMAILS }}
 
     steps:
       - name: Checkout
@@ -47,6 +52,9 @@ jobs:
                   totalCount
                   nodes {
                     name
+                    nameWithOwner
+                    pushedAt
+                    isArchived
                     stargazerCount
                     forkCount
                     isPrivate
@@ -68,12 +76,6 @@ jobs:
             const u = raw.data.user;
             const fs = require('fs');
 
-            const activeRepos = [
-              'OLTMonitorV2', 'MCPs-TRP', 'Script-Fortics---Tampermonkey',
-              'ComunicaoTropical', 'ZabbixMCPTropicalNet', 'AutomacaoComissoes2.0',
-              'ChatHubosoft3', 'FluxoAtendimentoChat', 'FluxoChat'
-            ];
-
             const langColors = {
               'C#': '239120', 'TypeScript': '3178C6', 'JavaScript': 'F7DF1E',
               'Python': '3776AB', 'HTML': 'E34F26', 'CSS': '1572B6',
@@ -84,8 +86,10 @@ jobs:
               'Vue': '4FC08D', 'Svelte': 'FF3E00',
             };
 
-            const repos = (u.repositories.nodes || [])
-              .filter(r => activeRepos.includes(r.name));
+            // Sem lista fixa: todo repositório de que a conta é dona. Antes
+            // havia nove nomes escritos à mão, e renomear um deles sumia com
+            // o dado sem erro nenhum.
+            const repos = (u.repositories.nodes || []);
 
             let stars = 0, forks = 0, publicRepos = 0, privateRepos = 0;
             let langBytes = {};
@@ -137,6 +141,12 @@ jobs:
             console.log('Stats generated:', JSON.stringify(data, null, 2));
           "
 
+      # O calendário do GitHub só conta commit na branch default: enquanto o
+      # trabalho fica em branch de desenvolvimento, o gráfico fica escuro. Aqui
+      # ele é construído por `git log --all`, que enxerga toda ref existente.
+      - name: Collect commits from every repository and branch
+        run: node .github/scripts/collect-commits.js
+
       - name: Generate SVGs
         run: node .github/scripts/generate-svgs.js
 
@@ -144,7 +154,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _data/stats.json assets/activity-graph.svg assets/stats-card.svg
+          git add _data/stats.json _data/calendar.json assets/activity-graph.svg assets/stats-card.svg
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
