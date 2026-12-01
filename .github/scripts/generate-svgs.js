@@ -54,10 +54,22 @@ function generateActivityGraph(fonte) {
   const w = cols * (cellSize + cellGap) + 60;
   const h = 7 * (cellSize + cellGap) + 80;
 
-  const maxCount = Math.max(1, ...celulas.map((c) => c.count));
+  // Escala de cor: a referência do topo é o P90 dos dias com atividade, não o
+  // máximo. Com `count / max`, um único dia de importação (99 commits) jogava
+  // 93% dos dias para a faixa mais escura. O expoente 0,75 preserva a
+  // saturação no P90 e levanta o pé da escala: com a curva linear um terço dos
+  // dias ficava abaixo de 0,2 e o dia de 1 commit virava quase a cor da célula
+  // vazia. Mediana (8 commits) sai de 0,08 para 0,48 de intensidade.
+  const ativos = celulas
+    .map((c) => c.count)
+    .filter((n) => n > 0)
+    .sort((a, b) => a - b);
+  const percentil = (q) =>
+    ativos.length ? ativos[Math.min(ativos.length - 1, Math.floor(q * (ativos.length - 1)))] : 1;
+  const escala = Math.max(1, percentil(0.9));
   const getColor = (count) => {
     if (!count) return '#161b22';
-    const intensity = Math.min(count / maxCount, 1);
+    const intensity = Math.min(count / escala, 1) ** 0.75;
     const r = Math.round(14 + intensity * 48);
     const g = Math.round(27 + intensity * 118);
     // 34 + 255 estourava o canal (rgb(62,145,289) é cor inválida): o topo da
@@ -96,7 +108,7 @@ function generateActivityGraph(fonte) {
 
   // A legenda usa a mesma função de cor das células: antes ela tinha verdes
   // fixos enquanto o gráfico pintava em azul, e nenhuma cor batia.
-  const degraus = [0.2, 0.45, 0.7, 1].map((f) => getColor(Math.max(1, Math.round(maxCount * f))));
+  const degraus = [0.25, 0.5, 0.75, 1].map((f) => getColor(Math.max(1, Math.round(escala * f))));
   let legenda = '';
   degraus.forEach((cor, i) => {
     legenda += `  <rect x="${w - 110 + i * 14}" y="${h - 23}" width="10" height="10" rx="2" fill="${cor}" />\n`;
