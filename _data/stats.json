@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-01T09:38:35.257Z",
+  "updatedAt": "2026-12-01T14:46:27.070Z",
   "totalCommits": 2219,
   "totalPRs": 1,
   "totalIssues": 0,
   "totalReviews": 0,
-  "totalRepos": 9,
-  "publicRepos": 0,
-  "privateRepos": 9,
-  "totalStars": 3,
+  "totalRepos": 79,
+  "publicRepos": 7,
+  "privateRepos": 72,
+  "totalStars": 11,
   "totalForks": 0,
   "totalFollowers": 5,
   "totalFollowing": 3,
@@ -16,32 +16,32 @@
   "topLanguages": [
     {
       "name": "C#",
-      "bytes": 23069287,
+      "bytes": 56186382,
       "color": "239120",
-      "pct": 93
-    },
-    {
-      "name": "TypeScript",
-      "bytes": 702944,
-      "color": "3178C6",
-      "pct": 3
-    },
-    {
-      "name": "Mermaid",
-      "bytes": 402018,
-      "color": "6e7681",
-      "pct": 2
+      "pct": 80
     },
     {
       "name": "Python",
-      "bytes": 396174,
+      "bytes": 10325006,
       "color": "3776AB",
+      "pct": 15
+    },
+    {
+      "name": "HTML",
+      "bytes": 1419345,
+      "color": "E34F26",
       "pct": 2
     },
     {
       "name": "JavaScript",
-      "bytes": 253470,
+      "bytes": 984904,
       "color": "F7DF1E",
+      "pct": 1
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 911530,
+      "color": "3178C6",
       "pct": 1
     }
   ]
