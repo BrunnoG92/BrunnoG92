@@ -150,11 +150,16 @@ jobs:
       - name: Generate SVGs
         run: node .github/scripts/generate-svgs.js
 
+      # Sem `?v=` o README aponta para a mesma URL para sempre e o navegador ou
+      # o proxy de imagem seguem servindo a versão anterior.
+      - name: Version image references in README
+        run: node .github/scripts/stamp-readme.js
+
       - name: Commit updated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _data/stats.json _data/calendar.json assets/activity-graph.svg assets/stats-card.svg
+          git add _data/stats.json _data/calendar.json assets/activity-graph.svg assets/stats-card.svg README.md
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

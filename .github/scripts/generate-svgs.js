@@ -56,10 +56,9 @@ function generateActivityGraph(fonte) {
 
   // Escala de cor: a referência do topo é o P90 dos dias com atividade, não o
   // máximo. Com `count / max`, um único dia de importação (99 commits) jogava
-  // 93% dos dias para a faixa mais escura. O expoente 0,75 preserva a
-  // saturação no P90 e levanta o pé da escala: com a curva linear um terço dos
-  // dias ficava abaixo de 0,2 e o dia de 1 commit virava quase a cor da célula
-  // vazia. Mediana (8 commits) sai de 0,08 para 0,48 de intensidade.
+  // 93% dos dias para a faixa mais escura. Com a raiz sobre a razão, a escala
+  // fica 8/20/43/29 nas quatro faixas e o pé sobe: a mediana (8 commits) sai
+  // de 0,08 para 0,62 de intensidade. O P90 preserva a saturação do topo.
   const ativos = celulas
     .map((c) => c.count)
     .filter((n) => n > 0)
@@ -69,7 +68,7 @@ function generateActivityGraph(fonte) {
   const escala = Math.max(1, percentil(0.9));
   const getColor = (count) => {
     if (!count) return '#161b22';
-    const intensity = Math.min(count / escala, 1) ** 0.75;
+    const intensity = Math.sqrt(Math.min(count / escala, 1));
     const r = Math.round(14 + intensity * 48);
     const g = Math.round(27 + intensity * 118);
     // 34 + 255 estourava o canal (rgb(62,145,289) é cor inválida): o topo da
