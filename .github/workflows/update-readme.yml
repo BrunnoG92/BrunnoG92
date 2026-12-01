@@ -124,6 +124,8 @@ jobs:
             const data = {
               updatedAt: new Date().toISOString(),
               totalCommits: u.contributionsCollection.totalCommitContributions,
+              // mesmo valor na coleta; generate-svgs troca totalCommits pelo total de todas as branches
+              totalCommitsBranchDefault: u.contributionsCollection.totalCommitContributions,
               totalPRs: u.contributionsCollection.totalPullRequestContributions,
               totalIssues: u.contributionsCollection.totalIssueContributions,
               totalReviews: u.contributionsCollection.totalPullRequestReviewContributions,

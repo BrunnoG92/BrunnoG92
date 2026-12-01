@@ -43,11 +43,7 @@ function cellsDaJanela(dias) {
   return celulas;
 }
 
-function generateActivityGraph(fonte) {
-  const celulas = cellsDaJanela((fonte && fonte.dias) || {});
-  const rotulo = (fonte && fonte.rotulo) || 'commits em todas as branches';
-  const total = celulas.reduce((s, c) => s + c.count, 0);
-
+function generateActivityGraph(celulas, rotulo, total) {
   const cellSize = 13;
   const cellGap = 2;
   const cols = Math.ceil(celulas.length / 7);
@@ -190,7 +186,7 @@ function carregarFonte(user) {
       `fonte: calendar.json — ${cal.repositorios || 0} repositórios, ` +
         `${Object.keys(cal.dias || {}).length} dias registrados`
     );
-    return { dias: cal.dias || {}, rotulo: 'commits em todas as branches' };
+    return { dias: cal.dias || {}, rotulo: 'commits em todas as branches', commits: true };
   }
 
   const cal = user.contributionsCollection.contributionCalendar;
@@ -201,7 +197,7 @@ function carregarFonte(user) {
     });
   });
   console.log('fonte: contributionsCollection do GitHub (fallback: só branch default)');
-  return { dias, rotulo: 'contribuições (branch default do GitHub)' };
+  return { dias, rotulo: 'contribuições (branch default do GitHub)', commits: false };
 }
 
 function main() {
@@ -211,13 +207,33 @@ function main() {
   const raw = JSON.parse(fs.readFileSync(RAW_FILE, 'utf-8'));
   const user = raw.data.user;
 
+  // UMA janela e UM total: o rodapé do gráfico, o card e o badge do README
+  // (que lê stats.json) passam a mostrar exatamente o mesmo número.
+  const fonte = carregarFonte(user);
+  const celulas = cellsDaJanela(fonte.dias);
+  const total = celulas.reduce((soma, c) => soma + c.count, 0);
+
   // Activity Graph
-  const graphSvg = generateActivityGraph(carregarFonte(user));
+  const graphSvg = generateActivityGraph(celulas, fonte.rotulo, total);
   fs.writeFileSync(path.join(ASSETS_DIR, 'activity-graph.svg'), graphSvg);
   console.log('✅ assets/activity-graph.svg generated');
 
   // Stats Card
   const statsData = JSON.parse(fs.readFileSync(STATS_FILE, 'utf-8'));
+  if (statsData.totalCommitsBranchDefault === undefined) {
+    statsData.totalCommitsBranchDefault = statsData.totalCommits;
+  }
+  // O card conta o mesmo que o gráfico: no caminho normal, o total de todas as
+  // branches; no modo degradado (sem calendar.json) volta ao número do GitHub,
+  // senão as duas superfícies contariam coisas diferentes.
+  const totalDoCard = fonte.commits ? total : statsData.totalCommitsBranchDefault;
+  if (statsData.totalCommits !== totalDoCard) {
+    statsData.totalCommits = totalDoCard;
+    fs.writeFileSync(STATS_FILE, JSON.stringify(statsData, null, 2) + '\n');
+  }
+  console.log(
+    `stats.json: totalCommits = ${totalDoCard} (${fonte.commits ? 'todas as branches' : 'branch default'})`
+  );
   const cardSvg = generateStatsCard(statsData);
   fs.writeFileSync(path.join(ASSETS_DIR, 'stats-card.svg'), cardSvg);
   console.log('✅ assets/stats-card.svg generated');
