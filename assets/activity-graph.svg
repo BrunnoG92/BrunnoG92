@@ -386,10 +386,11 @@
     <rect x="835" y="55" width="13" height="13" rx="3" fill="rgb(49,112,194)" />
     <rect x="835" y="70" width="13" height="13" rx="3" fill="rgb(62,145,255)" />
     <rect x="835" y="85" width="13" height="13" rx="3" fill="rgb(40,90,152)" />
-    <rect x="835" y="100" width="13" height="13" rx="3" fill="rgb(42,95,162)" />
+    <rect x="835" y="100" width="13" height="13" rx="3" fill="rgb(45,104,179)" />
+    <rect x="835" y="115" width="13" height="13" rx="3" fill="#161b22" />
 
   <text x="12" y="170" fill="#8b949e" font-size="11" font-family="system-ui">
-    3323 commits em todas as branches nos últimos 12 meses
+    3325 commits em todas as branches nos últimos 12 meses
   </text>
   <text x="739" y="170" fill="#8b949e" font-size="11" font-family="system-ui" text-anchor="end">Menos</text>
   <rect x="745" y="162" width="10" height="10" rx="2" fill="rgb(37,85,142)" />
