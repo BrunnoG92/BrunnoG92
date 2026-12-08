@@ -68,7 +68,7 @@ foco_atual:
 ## 📊 Estatísticas do GitHub
 
 <p align="center">
-  <img src="assets/activity-graph.svg?v=d76b5f73" alt="Activity Graph" width="100%" />
+  <img src="assets/activity-graph.svg?v=db344854" alt="Activity Graph" width="100%" />
 </p>
 
 ### Métricas consolidadas (incluindo repositórios privados)
@@ -104,7 +104,7 @@ foco_atual:
 ### Linguagens mais utilizadas
 
 <p align="center">
-  <img src="assets/stats-card.svg?v=b9f7bbde" alt="GitHub Stats" width="95%" />
+  <img src="assets/stats-card.svg?v=f9ba5c7f" alt="GitHub Stats" width="95%" />
 </p>
 
 
