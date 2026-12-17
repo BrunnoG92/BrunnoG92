@@ -68,7 +68,7 @@ foco_atual:
 ## 📊 Estatísticas do GitHub
 
 <p align="center">
-  <img src="assets/activity-graph.svg?v=3d06434f" alt="Activity Graph" width="100%" />
+  <img src="assets/activity-graph.svg?v=e971dde9" alt="Activity Graph" width="100%" />
 </p>
 
 ### Métricas consolidadas (incluindo repositórios privados)
